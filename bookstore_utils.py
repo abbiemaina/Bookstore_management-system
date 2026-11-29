@@ -1,0 +1,67 @@
+# functions to run the user menu and get the user's choices in the system.
+
+import csv
+import time
+from bookstore_classes import Book
+
+
+def display_menu():
+    print("\n==========BOOKSTORE MANAGEMENT SYSTEM ==========")
+    print("1. View all books")
+    print("2. Add new book")
+    print("3. Register a customer")
+    print("4. Place an order")
+    print("5. View inventory")
+    print("6. Exit")
+
+print("=========================================================")
+
+
+
+def get_user_choice():
+    choice = input("Please select an option (1-6): ")
+    return choice
+
+
+
+def save_books(books, filename = "books.csv"):
+    try:
+        with open(filename, "w", newline = "", encoding = "utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(['Title', 'Author', 'ISBN', 'Price', 'Quantity'])
+
+            for book in books:
+                writer.writerow([
+                    book.title,
+                    book.author,
+                    book.isbn,
+                    book.price,
+                    book.quantity
+                ])
+        print("Books saved successfully.")
+
+    except OSError as e:
+        print(f"Error saving books: {e}")
+
+
+
+def load_books(filename = "books.csv"):
+    books = []
+    try:
+        with open(filename, "r", newline = "", encoding = "utf-8") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                book = Book(
+                    row["Title"],
+                    row["Author"],
+                    row["ISBN"],
+                float(row["Price"]),
+                int(row["Quantity"])
+                )
+                books.append(book)
+        print("Books loaded successfully.")
+    except FileNotFoundError:
+        print("The books file does not exist.")
+    except (OSError, ValueError, KeyError) as e:
+        print(f"Error loading books: {e}")
+    return books 

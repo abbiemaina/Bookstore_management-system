@@ -2,6 +2,14 @@
 in the bookstore management system."""
 
 import bookstore_classes as bc
+from bookstore_classes import Book
+from bookstore_utils import save_books
+
+book1 = bc.Book("Mile High", "Liz Tomforde", "978-0141", 15, 10)
+book2 = bc.Book("The only one left", "Riley Sager", "874-0415", 20, 15)
+books = [book1, book2]
+save_books(books)
+
 
 ##### TEST THE BOOK CLASS #####
 
