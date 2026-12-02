@@ -65,7 +65,7 @@ d. Ensure Python is correctly installed and accessible from your terminal
 
 
 
-# 6. How to Run the Application
+## 6. How to Run the Application
 Once the setup is done:
 1 Open the project folder in VS Code
 2 Open a new terminal
@@ -75,7 +75,7 @@ Once the setup is done:
 
 
 
-# 7. Example Usage
+## 7. Example Usage
 The following example demonstrates how the system handles a customer order:
 1 Launch the application using (python3 main.py)
 2 Select option 3 to register a new customer
@@ -87,7 +87,7 @@ The following example demonstrates how the system handles a customer order:
 
 
 
-# 8. Key Functionalities and Data Handling
+## 8. Key Functionalities and Data Handling
 OBJECT ORIENTED PROGRAMMING
 The application uses classes and objects to represent the different components of the bookstore They include:
 
@@ -117,7 +117,7 @@ The applicarion used loops and conditional statements to control program executi
 Exception handling is also shown to handle invalid inputs and prevent unexpected errors
 
 
-# 9. Testing
+## 9. Testing
 The project was tested to verify functionality of the individual classes methods, utitlities, and the main application
 (example screenshots will be provided on the project report)
 the tests included:
