@@ -57,7 +57,7 @@ def main():
 
         elif choice == '2':
             print("\n========== ADD NEW BOOK ==========")
-            title = input("Enter the book title: ")
+            title = input("Enter the book title: ").strip()
             author = input("Enter the book author: ").strip()
             isbn = input('Enter the book ISBN: ').strip()
             if not title or not author or not isbn:
@@ -89,7 +89,7 @@ def main():
             email = input("Enter customer email: ").strip()
             if not customer_id or not name or not email:
                 print("Error; Customer ID, name and email cannot be empty.")
-            elif any(Customer.customer_id == Customer.customer_id for Customer in customers):
+            elif any(customer.customer_id == customer_id for customer in customers):
                 print("Error: A customer with this ID already exists.")
             else:
                 try:
@@ -143,7 +143,7 @@ def main():
                                 new_order = bc.Order(order_id, customer, selected_book, quantity, date.today(), "Pending")
                                 total = new_order.calculate_total()
                                 print(f"Total cost:  ${total:.2f}")
-                                print(f"Customer balance: ${customer.balance:2f}")
+                                print(f"Customer balance: ${customer.balance:.2f}")
                                 if total <= customer.balance:
                                     customer.make_payment(total)
                                     selected_book.quantity -= quantity
@@ -163,7 +163,7 @@ def main():
 
         elif choice == '5':
             print("\n========== VIEW INVENTORY ==========")
-            inventory.display_inventory_details()
+            inventory.display_inventory()
             inventory.check_low_stock()
             print("Individual book stock levels; ")
             if len(books) == 0:
@@ -171,7 +171,8 @@ def main():
             else:
                 for book in books:
                     print(f"'{book.title}' by {book.author} - Quantity; {book.quantity}")
-            book.check_availability() #checks availability of each book.
+                for book in books:
+                    book.check_availability() #checks availability of each book.
 
             print("==========================================================")
 
@@ -180,7 +181,7 @@ def main():
             print("Saving bookstore records and exiting the system...")
             bu.save_books(books, "books.csv")
             print("Thank you for using the Bookstore Management System. Goodbye! :)")
-        break
+            break
 
 
 
