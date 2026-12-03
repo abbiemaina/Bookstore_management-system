@@ -3,7 +3,7 @@ __pycache__
 *.py[cod]          
 
 
-macOS system files
+#macOS system files
 .DS_Store       
 
 # VS Code settings
