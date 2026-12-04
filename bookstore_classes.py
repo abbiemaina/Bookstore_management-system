@@ -223,8 +223,11 @@ class Inventory:
 
     # 3. A method add books
     def add_books(self, quantity):
-        self.total_books += quantity
-        print("Books added successfully")
+        if quantity > 0:
+            self.total_books += quantity
+            print("Books added successfully")
+        else: 
+            print("Invalid quantity.")
 
 
     # 4. A method to update the total number of books in the inventory

@@ -94,10 +94,11 @@ print(result)     #book will not be found because it was removed from the order.
 ##### TEST THE INVENTORY CLASS #####
 
 # Create a sample inventory
-inventory1 = bc.Inventory("INV001", 100, "2026-11-23", 10)
+inventory1 = bc.Inventory("INV001", 150, "2026-11-20", 5)
 
-# Test display_inventory()
+#Test display_inventory_details()
 inventory1.display_inventory()
+
 
 # Test check_low_stock()
 inventory1.check_low_stock()
